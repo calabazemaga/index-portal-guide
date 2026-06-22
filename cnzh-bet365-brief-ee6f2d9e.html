@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bet365 信息参考页 · 功能对照与延伸阅读</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f2f4f6;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1e2024;
+            line-height: 1.6;
+            padding: 0 1.25rem 3rem;
+        }
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 0 0.75rem;
+            border-bottom: 1px solid #dde0e4;
+            margin-bottom: 2.5rem;
+        }
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 0.3px;
+            color: #2c3e50;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #3b4a5a;
+            font-size: 0.95rem;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #0f1a2e;
+            border-bottom-color: #5c7a9a;
+        }
+
+        /* hero 区 */
+        .hero {
+            margin-bottom: 3rem;
+            padding: 1.8rem 0 1rem;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: #1d2b3b;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            color: #3d4e62;
+            max-width: 740px;
+        }
+
+        /* 核心介绍 */
+        .intro-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+            border: 1px solid #e6eaef;
+        }
+        .intro-card h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #1f2e3f;
+            margin-bottom: 0.9rem;
+        }
+        .intro-card p {
+            margin-bottom: 0.6rem;
+            color: #2b3a4b;
+        }
+
+        /* 三个场景模块 */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .scene-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 1.6rem 1.5rem;
+            border: 1px solid #e4e9ef;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            transition: box-shadow 0.2s, transform 0.1s;
+        }
+        .scene-card:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+        .scene-card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.7rem;
+            color: #1b2a3c;
+        }
+        .scene-card p {
+            font-size: 0.95rem;
+            color: #374a5d;
+            margin-bottom: 0.4rem;
+        }
+        .scene-card .note {
+            font-size: 0.9rem;
+            color: #62768b;
+            margin-top: 0.5rem;
+        }
+
+        /* 常见说明 / FAQ 摘要 */
+        .faq-section {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #e3e8ef;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            margin-bottom: 2rem;
+        }
+        .faq-section h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: #1d2b3c;
+        }
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #e0e5ec;
+            padding-bottom: 0.9rem;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .faq-item strong {
+            display: block;
+            font-weight: 500;
+            color: #1f3145;
+            margin-bottom: 0.2rem;
+        }
+        .faq-item p {
+            color: #3f5368;
+            font-size: 0.95rem;
+        }
+
+        /* 延伸阅读 / 提示卡片 */
+        .extra-note {
+            background: #f8fafc;
+            border: 1px solid #dce2ea;
+            border-radius: 14px;
+            padding: 1.5rem 1.8rem;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .extra-note p {
+            color: #2b4055;
+            font-size: 0.98rem;
+        }
+
+        /* 页脚 */
+        footer {
+            border-top: 1px solid #dde0e4;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #5e7085;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-links a {
+            color: #4b6077;
+            text-decoration: none;
+            margin-left: 1.2rem;
+            border-bottom: 1px dotted transparent;
+        }
+        .footer-links a:hover {
+            border-bottom-color: #7f93aa;
+        }
+
+        /* 响应式 */
+        @media (max-width: 800px) {
+            .scenes-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1.2rem 1.5rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+        @media (max-width: 500px) {
+            body {
+                padding: 0 0.75rem 2rem;
+            }
+            .intro-card, .faq-section {
+                padding: 1.2rem 1rem;
+            }
+            .scene-card {
+                padding: 1.2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 导航 -->
+    <nav>
+        <span class="nav-logo">📋 参考手册</span>
+        <ul class="nav-links">
+            <li><a href="#intro">概览</a></li>
+            <li><a href="#scenes">场景</a></li>
+            <li><a href="#faq">说明</a></li>
+            <li><a href="#extra">延伸</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>了解 bet365 · 功能对照与日常查询</h1>
+        <p>从信息整合的角度梳理常见操作、界面逻辑以及不同使用场景下的参考要点。内容基于公开功能描述，供延伸阅读和对照参考。</p>
+    </div>
+
+    <!-- 核心介绍 -->
+    <div class="intro-card" id="intro">
+        <h2>关于 bet365 的界面与功能逻辑</h2>
+        <p>
+            多数使用者在初次打开页面时，会先关注主菜单的分类方式以及赛事或项目的排列结构。
+            <a href="https://cnzh-bet365.com">bet365</a> 的呈现方式遵循了较为典型的层级逻辑：顶部区域通常集成快速切换、搜索与账户入口，中间主区域按运动种类或游戏类别进行分段展示。
+            了解这种布局有助于在日常查询时更快定位自己关注的内容，减少反复翻找的时间。
+        </p>
+        <p>
+            另外，平台的设置页面提供了显示语言、赔率格式、时间制式等调节项。对于习惯使用特定计量方式的用户，提前熟悉这些配置项可以提升浏览效率。
+            以下从三个常见查询场景出发，进一步说明其操作逻辑。
+        </p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid" id="scenes">
+        <div class="scene-card">
+            <h3>📊 赛事列表对照</h3>
+            <p>在体育板块中，赛事通常按联赛、时间或热门程度分组。横向滚动区域与筛选器配合使用，可快速缩小范围。</p>
+            <p class="note">建议留意“全部”与“仅显示赛前”的切换，不同视图展示的数据密度不同。</p>
+        </div>
+        <div class="scene-card">
+            <h3>⚙️ 设置与偏好</h3>
+            <p>账户设定里的显示选项（如赔率类型、时间格式、主题配色）直接影响浏览体验。许多用户会先调整这些参数再开始使用。</p>
+            <p class="note">修改后通常立即生效，部分选项在移动端与桌面端同步。</p>
+        </div>
+        <div class="scene-card">
+            <h3>📖 帮助与常见问题</h3>
+            <p>内置的帮助中心按主题分类，涵盖账户、支付、技术问题等。在遇到界面变化或功能疑问时，优先查阅关键词索引能快速定位。</p>
+            <p class="note">部分说明配有截图或步骤编号，适合初次使用者对照操作。</p>
+        </div>
+    </div>
+
+    <!-- 常见说明（FAQ 摘要） -->
+    <div class="faq-section" id="faq">
+        <h2>常见说明摘要</h2>
+        <div class="faq-item">
+            <strong>如何快速找到特定比赛？</strong>
+            <p>使用搜索功能输入队伍名或联赛名称，系统会匹配当前可用的相关赛事。搜索范围覆盖赛前与滚球。</p>
+        </div>
+        <div class="faq-item">
+            <strong>赔率格式的区别是什么？</strong>
+            <p>常见的有小数、分数和美式三种。小数赔率最直观，分数赔率在英国地区常用，美式赔率则以正负值表示。在设置中随时切换，切换后所有列表同步更新。</p>
+        </div>
+        <div class="faq-item">
+            <strong>页面加载慢或数据显示异常？</strong>
+            <p>可先尝试清除浏览器缓存或切换网络环境。平台服务端的数据推送频率较高，部分情况下刷新页面即可恢复。若持续异常，建议检查帮助中心的连接指南。</p>
+        </div>
+        <div class="faq-item" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+            <strong>多语言界面如何切换？</strong>
+            <p>在页面底部或账户设置的语言选项中可选择支持的语言。中文界面已覆盖主要功能区域，部分第三方说明可能保留原文。</p>
+        </div>
+    </div>
+
+    <!-- 延伸阅读 / 提示 -->
+    <div class="extra-note" id="extra">
+        <p>
+            <strong>延伸观察：</strong> 不同设备（桌面、平板、手机）的界面在布局上有所调整，但核心功能层级保持一致。
+            如果你经常在多个设备间切换，可以留意书签同步和登录态保持的细节。另外，部分浏览器插件可能会影响页面样式渲染，建议在无干扰环境下对比查阅。
+            本页面仅提供信息参考，具体功能以实际站点为准。
+        </p>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <span>内容汇编 · 仅供对照参考</span>
+        <div class="footer-links">
+            <a href="https://cnzh-bet365.com">bet365</a>
+            <a href="#">使用说明</a>
+            <a href="#">隐私摘要</a>
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>
